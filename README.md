@@ -1,19 +1,17 @@
-![primeX Studio: Maths, Statistics and Web Apps](primex-studio.png)
+![PRIMEX Studio: Mathematics, Statistics and Web Applications](primex-studio.png)
 
 # Sayan Chowdhury
 
-**I build web apps where maths, statistics and interface design meet.**
+I design and build web applications through **PRIMEX Studio**, with a focus on data integrity, interaction design, and privacy.
 
-primeX Studio is my home for independent projects. I’m drawn to the details users notice when they break: progress that doesn’t add up, a swipe that interrupts scrolling, and a preview that shows more than it should.
+## Selected projects
 
-## Selected work
-
-| Project | What it does | A design decision behind it |
+| Application | Focus | Explore |
 | :--- | :--- | :--- |
-| **Axiom** | Puts exam countdowns, a nested syllabus and focus sessions in one study workspace. | Counts only the smallest syllabus items so a chapter and its subtopics don’t get counted twice. |
-| **PrimeChat** | A mobile-first messaging prototype with reactions, swipe-to-reply and long conversations. | Separates a reply gesture from scrolling and calculates which messages actually need to render. |
-| **WinSa** | A personal archive and diary prototype. | Uses private previews and deliberate access controls so sensitive records don’t need to be on display. |
+| **Axiom** | Study planning, syllabus progress, and reliable workspace recovery. | [Repository](https://github.com/sayanchowdhury2022-ui/axiom) · [Open Axiom](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site) |
+| **PrimeChat** | Mobile messaging, gesture handling, and efficient rendering of long conversations. | [Repository](https://github.com/sayanchowdhury2022-ui/primechat) · [Open PrimeChat](https://primechat.chowdhurysayan2026.chatgpt.site) |
+| **WinSa** | A personal archive designed to limit the visibility of sensitive records. | [Case study](https://github.com/sayanchowdhury2022-ui/winsa) · [Open WinSa](https://winsa.chowdhurysayan2026.chatgpt.site) |
 
-## Beyond apps
+## Applied statistics
 
-My presentation on **Benford’s Law** placed second at a National Statistics Day competition. I’m interested in building tools that make quantitative ideas easier to use and understand.
+My presentation on **Benford’s Law** placed second at a National Statistics Day competition. I’m interested in how statistical ideas can inform practical tools and explain patterns in real data.
