@@ -8,8 +8,8 @@ I design and build web applications through **PRIMEX Studio**, with a focus on d
 
 | Application | Focus | Explore |
 | :--- | :--- | :--- |
-| **Axiom** | Study planning, syllabus progress, and reliable workspace recovery. | [Repository](https://github.com/sayanchowdhury2022-ui/axiom) · [Open Axiom](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site) |
-| **PrimeChat** | Mobile messaging, gesture handling, and efficient rendering of long conversations. | [Repository](https://github.com/sayanchowdhury2022-ui/primechat) · [Open PrimeChat](https://primechat.chowdhurysayan2026.chatgpt.site) |
+| **Axiom** | Study planning, syllabus progress, and reliable workspace recovery. | [Repository](https://github.com/sayanchowdhury2022-ui/Axiom) · [Open Axiom](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site) |
+| **PrimeChat** | Mobile messaging, gesture handling, and efficient rendering of long conversations. | [Repository](https://github.com/sayanchowdhury2022-ui/PrimeChat) · [Open PrimeChat](https://primechat.chowdhurysayan2026.chatgpt.site) |
 | **WinSa** | A personal archive designed to limit the visibility of sensitive records. | [Case study](https://github.com/sayanchowdhury2022-ui/winsa) · [Open WinSa](https://winsa.chowdhurysayan2026.chatgpt.site) |
 
 ## Applied statistics
