@@ -1,21 +1,26 @@
-![PRIMEX Studio | Sayan Chowdhury](primex-studio.png)
+<p align="center">
+  <img src="./primex-studio.png" alt="PRIMEX Studio" width="840">
+</p>
 
 # Sayan Chowdhury
 
-I build web applications through **PRIMEX Studio**. My work focuses on how applications represent data, respond to user input, and handle private information.
+I build web apps through **PRIMEX Studio**. I’m especially interested in what happens after the interface looks right: whether a progress metric counts the right things, whether a swipe interrupts scrolling, and what a screen gives away when someone else can see it.
 
-## Selected projects
+## Selected engineering work
 
-| Project | Engineering focus | Try it |
+| Project | A decision worth looking at | Explore |
 | :--- | :--- | :--- |
-| [**Axiom**](https://github.com/sayanchowdhury2022-ui/Axiom) | A study planner that measures syllabus progress without double-counting nested topics. [Model and tests](https://github.com/sayanchowdhury2022-ui/Axiom/blob/main/model.test.mjs) | [Open Axiom](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site) |
-| [**PrimeChat**](https://github.com/sayanchowdhury2022-ui/PrimeChat) | A messaging app that separates reply gestures from scrolling and renders only the rows needed for the viewport. [History-window code](https://github.com/sayanchowdhury2022-ui/PrimeChat/blob/main/history-window.ts) | [Open PrimeChat](https://primechat.chowdhurysayan2026.chatgpt.site) |
-| [**WinSa**](https://github.com/sayanchowdhury2022-ui/WinSa) | A personal archive whose design limits what sensitive records reveal in everyday navigation. [Design case study](https://github.com/sayanchowdhury2022-ui/WinSa#design-decisions) | [Open WinSa](https://winsa.chowdhurysayan2026.chatgpt.site) |
-
-## Personal website
-
-**[Sayan · A Curious Universe](https://sayan-personal-universeerse.chowdhurysayan2026.chatgpt.site)** is my PRIMEX Web site. It brings together selected work, reading, and interests in an interactive editorial format. [View the design case study](https://github.com/sayanchowdhury2022-ui/Curious-Universe).
+| **Axiom** · Study planning | Tracks progress without counting a parent topic and its subtopics twice. | [App](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site/) · [Model tests](https://github.com/sayanchowdhury2022-ui/Axiom/blob/main/model.test.mjs) |
+| **PrimeChat** · Messaging | Distinguishes a reply swipe from a vertical scroll and limits how many messages the interface renders at once. | [App](https://primechat.chowdhurysayan2026.chatgpt.site/) · [History-window code](https://github.com/sayanchowdhury2022-ui/PrimeChat/blob/main/history-window.ts) |
+| **WinSa** · Personal archive | Limits what private records reveal in previews. The case study explains the tradeoffs around previews, session locking, and backups. | [App](https://winsa.chowdhurysayan2026.chatgpt.site/) · [Design notes](https://github.com/sayanchowdhury2022-ui/WinSa#design-decisions) |
+| **A Curious Universe** · Personal site | Organizes projects, reading, and interests into an interactive editorial site. | [Site](https://sayan-personal-universeerse.chowdhurysayan2026.chatgpt.site/) · [Case study](https://github.com/sayanchowdhury2022-ui/Curious-Universe) |
 
 ## Applied statistics
 
-My presentation on **Benford’s Law** placed second at a National Statistics Day competition. It reflects an interest I bring to software: when a number summarizes something, I want to understand how it was calculated and when it can mislead.
+### Benford’s Law · National Statistics Day 2026
+
+This presentation placed **second at a National Statistics Day competition**. It starts with a question: why does 1 show up as the first digit so much more often than 9 in some datasets?
+
+The talk derives the first-digit distribution from the fractional part of a logarithm, then compares the prediction with the first digits of powers of two. It also considers where the model breaks down, such as assigned numbers and datasets confined to a narrow range. A mismatch can suggest a closer look; it isn’t proof of fraud.
+
+![Benford’s theoretical first-digit distribution falls from 30.1% for 1 to 4.6% for 9.](./benford-first-digits.png)
