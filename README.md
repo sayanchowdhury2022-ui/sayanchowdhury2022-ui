@@ -23,4 +23,6 @@ This presentation placed **second at a National Statistics Day competition**. It
 
 The talk derives the first-digit distribution from the fractional part of a logarithm, then compares the prediction with the first digits of powers of two. It also considers where the model breaks down, such as assigned numbers and datasets confined to a narrow range. A mismatch can suggest a closer look; it isn’t proof of fraud.
 
+[Download the original presentation (.pptx, 19 MB)](./Benford%27s%20Law%20PPT%20NSD2026.pptx)
+
 ![Benford’s theoretical first-digit distribution falls from 30.1% for 1 to 4.6% for 9.](./benford-first-digits.png)
