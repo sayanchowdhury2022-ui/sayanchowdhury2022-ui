@@ -1,0 +1,7 @@
+Chromium 158.0.8127.0
+PASS 1440×1000: all presets and variants, math, keyboard, input states, draft retention, two CSV files, responsive bounds, no outgoing requests during custom input.
+PASS 820×900: all presets and variants, math, keyboard, input states, draft retention, two CSV files, responsive bounds, no outgoing requests during custom input.
+PASS 768×900: all presets and variants, math, keyboard, input states, draft retention, two CSV files, responsive bounds, no outgoing requests during custom input.
+PASS 720×900: all presets and variants, math, keyboard, input states, draft retention, two CSV files, responsive bounds, no outgoing requests during custom input.
+PASS 390×844: all presets and variants, math, keyboard, input states, draft retention, two CSV files, responsive bounds, no outgoing requests during custom input.
+PASS 320×740: all presets and variants, math, keyboard, input states, draft retention, two CSV files, responsive bounds, no outgoing requests during custom input.

@@ -1,0 +1,32 @@
+{
+  "1440-default": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": []
+  },
+  "1440-jupiter": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": []
+  },
+  "1440-custom": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": []
+  },
+  "320-default": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": []
+  },
+  "320-jupiter": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": []
+  },
+  "320-custom": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": []
+  }
+}
