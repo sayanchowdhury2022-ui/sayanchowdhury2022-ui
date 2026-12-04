@@ -167,7 +167,7 @@ export function analyze(text){
 
 ### Benford Lab
 
-Benford Lab is an interactive companion to our team’s National Statistics Day 2026 presentation. Both start with the same question: why does 1 appear as the first digit so much more often than 9 in some datasets?
+Benford Lab is an interactive companion to our team’s presentation, which placed **second at a National Statistics Day 2026 competition**. Both start with the same question: why does 1 appear as the first digit so much more often than 9 in some datasets?
 
 The talk derives the first-digit distribution from the fractional part of a logarithm, then compares the prediction with the first digits of powers of two. It also considers where the model breaks down, such as assigned numbers and datasets confined to a narrow range. A mismatch can suggest a closer look; it isn’t proof of fraud.
 
