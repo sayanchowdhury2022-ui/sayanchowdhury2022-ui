@@ -8,16 +8,17 @@ I build web apps through **PRIMEX Studio**. I’m especially interested in what 
 
 ## Selected engineering work
 
-| Project | A decision worth looking at | Explore |
+| Project | Design choice | Explore |
 | :--- | :--- | :--- |
-| **Axiom** · Study planning | Tracks progress without counting a parent topic and its subtopics twice. | [App](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site/) · [Model tests](https://github.com/sayanchowdhury2022-ui/Axiom/blob/main/model.test.mjs) |
-| **PrimeChat** · Messaging | Distinguishes a reply swipe from a vertical scroll and limits how many messages the interface renders at once. | [App](https://primechat.chowdhurysayan2026.chatgpt.site/) · [History-window code](https://github.com/sayanchowdhury2022-ui/PrimeChat/blob/main/history-window.ts) |
-| **WinSa** · Personal archive | Limits what private records reveal in previews. The case study explains the tradeoffs around previews, session locking, and backups. | [App](https://winsa.chowdhurysayan2026.chatgpt.site/) · [Design notes](https://github.com/sayanchowdhury2022-ui/WinSa#design-decisions) |
-| **A Curious Universe** · Personal site | Organizes projects, reading, and interests into an interactive editorial site. | [Site](https://sayan-personal-universeerse.chowdhurysayan2026.chatgpt.site/) · [Case study](https://github.com/sayanchowdhury2022-ui/Curious-Universe) |
+| **Axiom** | Counts only leaf topics toward syllabus completion. | [App](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site/) · [Tests](https://github.com/sayanchowdhury2022-ui/Axiom/blob/main/model.test.mjs) |
+| **PrimeChat** | Separates swipe-to-reply from scroll and limits the visible message window. | [App](https://primechat.chowdhurysayan2026.chatgpt.site/) · [Code](https://github.com/sayanchowdhury2022-ui/PrimeChat/blob/main/history-window.ts) |
+| **Benford Lab** | Compares first digits with Benford’s Law and reports skipped inputs. | [Lab](https://primex-benford-lab.chowdhurysayan2026.chatgpt.site/) · [Source](https://github.com/sayanchowdhury2022-ui/sayanchowdhury2022-ui/tree/main/benford-lab) |
+| **WinSa** | Limits what archive entries reveal in previews. | [App](https://winsa.chowdhurysayan2026.chatgpt.site/) · [Design notes](https://github.com/sayanchowdhury2022-ui/WinSa#design-decisions) |
+| **A Curious Universe** | Offers an editorial sequence and a chapter index for quick navigation. | [Site](https://sayan-personal-universeerse.chowdhurysayan2026.chatgpt.site/) · [Case study](https://github.com/sayanchowdhury2022-ui/Curious-Universe) |
 
 ## Code walkthroughs
 
-These are excerpts from the public project files. Formatting is expanded where helpful. The links point to the published modules and tests, not to private deployment code.
+Expand a walkthrough to see the code and the decision behind it. These are excerpts from published modules, not complete deployments.
 
 <details>
 <summary><strong>Axiom · Syllabus-tree completion</strong></summary>
@@ -158,7 +159,7 @@ export function analyze(text){
 }
 ```
 
-[Analysis model](./benford-lab/model.mjs) · [Case study and source bundle](./benford-lab/)
+[Analysis model](./benford-lab/model.mjs) · [Case study and source bundle](https://github.com/sayanchowdhury2022-ui/sayanchowdhury2022-ui/tree/main/benford-lab)
 
 </details>
 
@@ -166,10 +167,10 @@ export function analyze(text){
 
 ### Benford Lab
 
-Benford Lab grew out of our team’s presentation, which placed **second at a National Statistics Day 2026 competition**. It starts with a question: why does 1 show up as the first digit so much more often than 9 in some datasets?
+Benford Lab is an interactive companion to our team’s National Statistics Day 2026 presentation. Both start with the same question: why does 1 appear as the first digit so much more often than 9 in some datasets?
 
 The talk derives the first-digit distribution from the fractional part of a logarithm, then compares the prediction with the first digits of powers of two. It also considers where the model breaks down, such as assigned numbers and datasets confined to a narrow range. A mismatch can suggest a closer look; it isn’t proof of fraud.
 
-[Live lab](https://primex-benford-lab.chowdhurysayan2026.chatgpt.site) · [Case study and source](./benford-lab/) · [Original presentation (.pptx, 19 MB)](./Benford%27s%20Law%20PPT%20NSD2026.pptx)
+[Live lab](https://primex-benford-lab.chowdhurysayan2026.chatgpt.site) · [Case study and source](https://github.com/sayanchowdhury2022-ui/sayanchowdhury2022-ui/tree/main/benford-lab) · [Original presentation (.pptx, 19 MiB)](./Benford%27s%20Law%20PPT%20NSD2026.pptx)
 
 ![Benford’s theoretical first-digit distribution falls from 30.1% for 1 to 4.6% for 9.](./benford-first-digits.png)
