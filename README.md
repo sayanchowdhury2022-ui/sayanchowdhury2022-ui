@@ -8,6 +8,12 @@ I build web apps and research demos through **PRIMEX**. I like problems where a 
 
 ## Selected projects
 
+### TrustZero
+
+A privacy-first scam scanner that analyzes messages and screenshots locally in the browser, with on-device OCR and practical safety guides.
+
+[Open TrustZero](https://trustzero.pages.dev/) · [Source and tests](https://github.com/sayanchowdhury2022-ui/TrustZero)
+
 ### Benford Lab
 
 An interactive study of when first digits follow Benford’s Law and when they don’t. In the perfect-squares experiment, extending the same sequence from 100 to 141 terms changes the leading-1 share from **21.0% to 44.0%**. Zeros and invalid entries are reported separately; a mismatch is not a fraud verdict.
