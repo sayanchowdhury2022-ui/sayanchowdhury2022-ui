@@ -111,7 +111,7 @@ export function branchProgress(items, id) {
 
 A mobile-first messaging app. The gesture layer distinguishes swipe-to-reply from scroll; variable-height windowing limits how much of a long thread is rendered at once.
 
-[Open the app (ChatGPT sign-in)](https://primechat.chowdhurysayan2026.chatgpt.site/) · [Repository and tests](https://github.com/sayanchowdhury2022-ui/PrimeChat) · [Deployment source ZIP](https://github.com/sayanchowdhury2022-ui/PrimeChat/blob/main/primechat-v62-source.zip)
+[Open the app (ChatGPT sign-in)](https://primechat.chowdhurysayan2026.chatgpt.site/) · [Repository and tests](https://github.com/sayanchowdhury2022-ui/PrimeChat) · [Source ZIP](https://github.com/sayanchowdhury2022-ui/PrimeChat/blob/main/primechat-v62-source.zip)
 
 <details>
 <summary>Reply gestures and reactions</summary>
@@ -186,7 +186,7 @@ export function historyRange(offsets: number[], top: number, height: number, ove
 
 A personal archive and diary. Optional private previews limit what the archive reveals at a glance. The backup flow separates reviewing an encrypted backup from restoring it.
 
-[Open the app (ChatGPT sign-in)](https://winsa.chowdhurysayan2026.chatgpt.site/) · [Design case study](https://github.com/sayanchowdhury2022-ui/WinSa) · [Deployment source ZIP](https://github.com/sayanchowdhury2022-ui/WinSa/blob/main/winsa-v10-source.zip)
+[Open the app (ChatGPT sign-in)](https://winsa.chowdhurysayan2026.chatgpt.site/) · [Design case study](https://github.com/sayanchowdhury2022-ui/WinSa) · [Source ZIP](https://github.com/sayanchowdhury2022-ui/WinSa/blob/main/winsa-v10-source.zip)
 
 ### A Curious Universe
 
