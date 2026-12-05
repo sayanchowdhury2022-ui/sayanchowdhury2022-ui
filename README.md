@@ -4,24 +4,68 @@
 
 # Sayan Chowdhury
 
-I build web apps through **PRIMEX Studio**. I’m especially interested in what happens after the interface looks right: whether a progress metric counts the right things, whether a swipe interrupts scrolling, and what a screen gives away when someone else can see it.
+I build web apps and research demos through **PRIMEX**. I like problems where a small design choice changes what people can trust: a percent complete, a digit histogram, or what a notification reveals.
 
-## Selected engineering work
+## Selected projects
 
-| Project | Design choice | Explore |
-| :--- | :--- | :--- |
-| **Axiom** | Counts only leaf topics toward syllabus completion. | [App](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site/) · [Tests](https://github.com/sayanchowdhury2022-ui/Axiom/blob/main/model.test.mjs) |
-| **PrimeChat** | Separates swipe-to-reply from scroll and limits the visible message window. | [App](https://primechat.chowdhurysayan2026.chatgpt.site/) · [Code](https://github.com/sayanchowdhury2022-ui/PrimeChat/blob/main/history-window.ts) |
-| **Benford Lab** | Compares first digits with Benford’s Law and reports skipped inputs. | [Lab](https://primex-benford-lab.chowdhurysayan2026.chatgpt.site/) · [Source](https://github.com/sayanchowdhury2022-ui/sayanchowdhury2022-ui/tree/main/benford-lab) |
-| **WinSa** | Limits what archive entries reveal in previews. | [App](https://winsa.chowdhurysayan2026.chatgpt.site/) · [Design notes](https://github.com/sayanchowdhury2022-ui/WinSa#design-decisions) |
-| **A Curious Universe** | Offers an editorial sequence and a chapter index for quick navigation. | [Site](https://sayan-personal-universeerse.chowdhurysayan2026.chatgpt.site/) · [Case study](https://github.com/sayanchowdhury2022-ui/Curious-Universe) |
+### Benford Lab
 
-## Code walkthroughs
+An interactive study of when first digits follow Benford’s Law and when they don’t. In the perfect-squares experiment, extending the same sequence from 100 to 141 terms changes the leading-1 share from **21.0% to 44.0%**. Zeros and invalid entries are reported separately; a mismatch is not a fraud verdict.
 
-Expand a walkthrough to see the code and the decision behind it. These are excerpts from published modules, not complete deployments.
+[Open the lab](https://primex-benford-lab.chowdhurysayan2026.chatgpt.site) · [Case study and source](./benford-lab/) · [Original team presentation (.pptx, 19 MiB)](./Benford%27s%20Law%20PPT%20NSD2026.pptx)
 
 <details>
-<summary><strong>Axiom · Syllabus-tree completion</strong></summary>
+<summary>Presentation and first-digit chart</summary>
+
+The lab grew out of our team’s presentation, which placed **second at a National Statistics Day 2026 competition**. The deck derives the first-digit distribution and tests it against powers of two, assigned numbers, and values confined to a narrow range.
+
+![Benford’s theoretical first-digit distribution falls from 30.1% for 1 to 4.6% for 9.](./benford-first-digits.png)
+
+</details>
+
+<details>
+<summary>First-digit parsing and fit</summary>
+
+
+Read the leading nonzero digit directly from the input text, including scientific notation. Track zero and invalid entries separately. Compare observed shares with Benford’s expected shares using mean absolute deviation. That describes the fit; it does not diagnose fraud.
+
+```javascript
+export const INPUT_LIMIT=300000;
+export const probability=d=>Math.log1p(1/d)/Math.LN10;
+const number=/^[+-]?((?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))(?:e[+-]?[0-9]+)?$/i;
+export function parse(text){
+ if(text.length>INPUT_LIMIT)throw new RangeError('Input is too long. Limit: 300,000 characters.');
+ const out={digits:[],zeros:0,invalid:0};
+ for(const token of text.trim().split(/[\s,;]+/)){
+  if(!token)continue;
+  const match=number.exec(token);
+  if(!match){out.invalid++;continue}
+  const digit=match[1].match(/[1-9]/)?.[0];
+  if(digit)out.digits.push(Number(digit));else out.zeros++;
+ }
+ return out;
+}
+export function analyze(text){
+ const {digits,zeros,invalid}=parse(text),n=digits.length,counts=Array(9).fill(0);
+ for(const digit of digits)counts[digit-1]++;
+ const rows=counts.map((count,i)=>({digit:i+1,count,observed:n?count/n:null,expected:probability(i+1)}));
+ return {rows,n,zeros,invalid,mad:n?rows.reduce((sum,r)=>sum+Math.abs(r.observed-r.expected),0)/9:null};
+}
+```
+
+[Analysis model](./benford-lab/model.mjs) · [Case study and source bundle](https://github.com/sayanchowdhury2022-ui/sayanchowdhury2022-ui/tree/main/benford-lab)
+
+</details>
+
+### Axiom
+
+A study planner with exam countdowns, focus sessions and syllabus progress. If one of two subtopics is complete, the chapter shows 50%. The chapter groups the work without counting it twice.
+
+[Open the app](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site/) · [Repository and tests](https://github.com/sayanchowdhury2022-ui/Axiom) · [Source ZIP](https://github.com/sayanchowdhury2022-ui/Axiom/blob/main/axiom-v5-source.zip)
+
+<details>
+<summary>Syllabus-tree completion</summary>
+
 
 Parent topics group the work; only leaves count toward the percentage. A branch uses the same rule after restricting the calculation to its descendants. That keeps parent and child completion from being counted twice.
 
@@ -63,8 +107,15 @@ export function branchProgress(items, id) {
 
 </details>
 
+### PrimeChat
+
+A mobile-first messaging app. The gesture layer distinguishes swipe-to-reply from scroll; variable-height windowing limits how much of a long thread is rendered at once.
+
+[Open the app (ChatGPT sign-in)](https://primechat.chowdhurysayan2026.chatgpt.site/) · [Repository and tests](https://github.com/sayanchowdhury2022-ui/PrimeChat) · [Deployment source ZIP](https://github.com/sayanchowdhury2022-ui/PrimeChat/blob/main/primechat-v62-source.zip)
+
 <details>
-<summary><strong>PrimeChat · Reply gestures and reactions</strong></summary>
+<summary>Reply gestures and reactions</summary>
+
 
 The gesture stays pending until the drag has a clear direction. A vertical drag stays a scroll; a rightward drag only commits a reply after crossing a separate distance threshold. Reaction updates replace the current user’s previous reaction rather than counting it twice.
 
@@ -96,7 +147,8 @@ export function withReaction(rows:Reaction[]=[],emoji:string):Reaction[]{
 </details>
 
 <details>
-<summary><strong>PrimeChat · Variable-height message window</strong></summary>
+<summary>Variable-height message window</summary>
+
 
 Build cumulative offsets from measured or estimated row heights. A binary search locates each visible edge; the render range adds extra rows on both sides so a short scroll doesn’t immediately run out of rendered content.
 
@@ -130,47 +182,14 @@ export function historyRange(offsets: number[], top: number, height: number, ove
 
 </details>
 
-<details>
-<summary><strong>Benford Lab · First-digit parsing and fit</strong></summary>
+### WinSa
 
-Read the leading nonzero digit directly from the input text, including scientific notation. Track zero and invalid entries separately. Compare observed shares with Benford’s expected shares using mean absolute deviation. That describes the fit; it does not diagnose fraud.
+A personal archive and diary. Optional private previews limit what the archive reveals at a glance. The backup flow separates reviewing an encrypted backup from restoring it.
 
-```javascript
-export const INPUT_LIMIT=300000;
-export const probability=d=>Math.log1p(1/d)/Math.LN10;
-const number=/^[+-]?((?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))(?:e[+-]?[0-9]+)?$/i;
-export function parse(text){
- if(text.length>INPUT_LIMIT)throw new RangeError('Input is too long. Limit: 300,000 characters.');
- const out={digits:[],zeros:0,invalid:0};
- for(const token of text.trim().split(/[\s,;]+/)){
-  if(!token)continue;
-  const match=number.exec(token);
-  if(!match){out.invalid++;continue}
-  const digit=match[1].match(/[1-9]/)?.[0];
-  if(digit)out.digits.push(Number(digit));else out.zeros++;
- }
- return out;
-}
-export function analyze(text){
- const {digits,zeros,invalid}=parse(text),n=digits.length,counts=Array(9).fill(0);
- for(const digit of digits)counts[digit-1]++;
- const rows=counts.map((count,i)=>({digit:i+1,count,observed:n?count/n:null,expected:probability(i+1)}));
- return {rows,n,zeros,invalid,mad:n?rows.reduce((sum,r)=>sum+Math.abs(r.observed-r.expected),0)/9:null};
-}
-```
+[Open the app (ChatGPT sign-in)](https://winsa.chowdhurysayan2026.chatgpt.site/) · [Design case study](https://github.com/sayanchowdhury2022-ui/WinSa) · [Deployment source ZIP](https://github.com/sayanchowdhury2022-ui/WinSa/blob/main/winsa-v10-source.zip)
 
-[Analysis model](./benford-lab/model.mjs) · [Case study and source bundle](https://github.com/sayanchowdhury2022-ui/sayanchowdhury2022-ui/tree/main/benford-lab)
+### A Curious Universe
 
-</details>
+My personal website for projects, reading and interests. It supports both a continuous editorial flow and a chapter index, with a control to turn off motion.
 
-## Applied statistics
-
-### Benford Lab
-
-Benford Lab is an interactive companion to our team’s presentation, which placed **second at a National Statistics Day 2026 competition**. Both start with the same question: why does 1 appear as the first digit so much more often than 9 in some datasets?
-
-The talk derives the first-digit distribution from the fractional part of a logarithm, then compares the prediction with the first digits of powers of two. It also considers where the model breaks down, such as assigned numbers and datasets confined to a narrow range. A mismatch can suggest a closer look; it isn’t proof of fraud.
-
-[Live lab](https://primex-benford-lab.chowdhurysayan2026.chatgpt.site) · [Case study and source](https://github.com/sayanchowdhury2022-ui/sayanchowdhury2022-ui/tree/main/benford-lab) · [Original presentation (.pptx, 19 MiB)](./Benford%27s%20Law%20PPT%20NSD2026.pptx)
-
-![Benford’s theoretical first-digit distribution falls from 30.1% for 1 to 4.6% for 9.](./benford-first-digits.png)
+[Visit the site](https://sayan-personal-universeerse.chowdhurysayan2026.chatgpt.site/) · [Design case study](https://github.com/sayanchowdhury2022-ui/Curious-Universe)
